@@ -1,0 +1,23 @@
+#!/bin/sh
+set -eu
+
+cargo fmt --all --check
+cargo check --lib
+cargo clippy --lib -- -D warnings
+
+case "$(uname -s 2>/dev/null || true)" in
+  MINGW*|MSYS*|CYGWIN*)
+    if command -v link.exe >/dev/null 2>&1; then
+      cargo test --lib
+      cargo clippy --all-targets --features app -- -D warnings
+      cargo test --all-targets --features app
+    else
+      echo "Skipping test and app feature checks: Windows MSVC linker link.exe was not found."
+    fi
+    ;;
+  *)
+    cargo test --lib
+    cargo clippy --all-targets --features app -- -D warnings
+    cargo test --all-targets --features app
+    ;;
+esac

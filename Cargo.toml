@@ -1,0 +1,17 @@
+[package]
+name = "conways-game-of-life"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+default = []
+app = ["dep:macroquad", "dep:rodio"]
+
+[dependencies]
+macroquad = { version = "0.4", optional = true }
+rodio = { version = "0.17", optional = true }
+
+[[bin]]
+name = "conways-game-of-life"
+path = "src/main.rs"
+required-features = ["app"]
